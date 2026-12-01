@@ -3,18 +3,18 @@ import { ButtonLink } from './Button'
 
 const variants = {
   pale: {
-    section: 'bg-ivory',
-    panel: 'bg-pale-blue/70 border-marian/10',
-    eyebrow: 'text-crimson',
-    title: 'text-marian',
-    text: 'text-marian',
-    icon: 'text-crimson',
+    section: 'bg-paper',
+    panel: 'bg-mist/70 border-black/10',
+    eyebrow: 'text-deep-red',
+    title: 'text-black',
+    text: 'text-black',
+    icon: 'text-red',
     secondary: 'outline',
-    ring: 'border-marian/5',
+    ring: 'border-black/5',
   },
-  marian: {
-    section: 'bg-ivory',
-    panel: 'bg-marian border-white/15',
+  black: {
+    section: 'bg-paper',
+    panel: 'bg-black border-white/15',
     eyebrow: 'eyebrow-light',
     title: 'text-white',
     text: 'text-white/90',
@@ -22,15 +22,15 @@ const variants = {
     secondary: 'light',
     ring: 'border-white/10',
   },
-  ivory: {
-    section: 'bg-ivory',
-    panel: 'bg-white border-marian/10',
-    eyebrow: 'text-crimson',
-    title: 'text-marian',
-    text: 'text-marian',
-    icon: 'text-crimson',
+  paper: {
+    section: 'bg-paper',
+    panel: 'bg-white border-black/10',
+    eyebrow: 'text-deep-red',
+    title: 'text-black',
+    text: 'text-black',
+    icon: 'text-red',
     secondary: 'outline',
-    ring: 'border-marian/5',
+    ring: 'border-black/5',
   },
 }
 

@@ -61,7 +61,7 @@ export default function Gallery() {
         title="Our Gallery"
         subtitle="A glimpse into the life and activities of our community."
         breadcrumb="Gallery"
-        tone="ivory"
+        tone="paper"
         actions={
           <ButtonLink to="/contact" variant="outline">
             Share a Photograph
@@ -70,7 +70,7 @@ export default function Gallery() {
         }
       />
 
-      <section className="section-padding bg-ivory">
+      <section className="section-padding bg-paper">
         <div className="container-main">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <SectionHeading
@@ -79,7 +79,7 @@ export default function Gallery() {
               description="Every gathering is an opportunity to share faith, strengthen friendships and celebrate our commitment to God."
             />
 
-            <div className="flex shrink-0 items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-marian">
+            <div className="flex shrink-0 items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-black">
               <ImageIcon size={15} aria-hidden="true" />
               Image placeholders
             </div>
@@ -89,7 +89,7 @@ export default function Gallery() {
             {galleryItems.map((item) => (
               <figure
                 key={item.label}
-                className={`group relative overflow-hidden border border-marian/10 ${item.className}`}
+                className={`group relative overflow-hidden border border-black/10 ${item.className}`}
               >
                 <ImagePlaceholder
                   label={item.label}
@@ -99,22 +99,22 @@ export default function Gallery() {
                   iconSize={34}
                 />
 
-                <figcaption className="pointer-events-none absolute left-2.5 top-2.5 bg-ivory/90 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.14em] text-marian">
+                <figcaption className="pointer-events-none absolute left-2.5 top-2.5 bg-paper/90 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.14em] text-black">
                   {item.category}
                 </figcaption>
               </figure>
             ))}
           </div>
 
-          <div className="mt-6 flex items-start gap-3 border border-marian/10 bg-white/70 px-4 py-3">
+          <div className="mt-6 flex items-start gap-3 border border-black/10 bg-white/70 px-4 py-3">
             <Camera
               size={18}
-              className="mt-0.5 shrink-0 text-crimson"
+              className="mt-0.5 shrink-0 text-red"
               strokeWidth={1.4}
               aria-hidden="true"
             />
 
-            <p className="text-xs leading-6 text-marian">
+            <p className="text-xs leading-6 text-black">
               Authentic photographs of ministry gatherings will replace these
               placeholders as approved images become available. The ministry
               does not use stock images to represent its members or events.

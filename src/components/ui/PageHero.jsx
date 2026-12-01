@@ -2,19 +2,19 @@ import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 
 const tones = {
-  ivory: {
-    section: 'bg-ivory',
-    title: 'text-marian',
-    subtitle: 'text-marian',
-    eyebrow: 'text-crimson',
-    crumb: 'text-marian',
-    crumbHover: 'hover:text-crimson',
-    current: 'text-marian',
-    ring: 'border-marian/5',
-    ringAccent: 'border-crimson/20',
+  paper: {
+    section: 'bg-paper',
+    title: 'text-black',
+    subtitle: 'text-black',
+    eyebrow: 'text-deep-red',
+    crumb: 'text-black',
+    crumbHover: 'hover:text-deep-red',
+    current: 'text-black',
+    ring: 'border-black/5',
+    ringAccent: 'border-red/20',
   },
-  marian: {
-    section: 'bg-marian',
+  black: {
+    section: 'bg-black',
     title: 'text-white',
     subtitle: 'text-white',
     eyebrow: 'eyebrow-light',
@@ -25,15 +25,15 @@ const tones = {
     ringAccent: 'border-white/20',
   },
   pale: {
-    section: 'bg-pale-blue',
-    title: 'text-marian',
-    subtitle: 'text-marian',
-    eyebrow: 'text-crimson',
-    crumb: 'text-marian',
-    crumbHover: 'hover:text-crimson',
-    current: 'text-marian',
-    ring: 'border-marian/5',
-    ringAccent: 'border-crimson/25',
+    section: 'bg-mist',
+    title: 'text-black',
+    subtitle: 'text-black',
+    eyebrow: 'text-deep-red',
+    crumb: 'text-black',
+    crumbHover: 'hover:text-deep-red',
+    current: 'text-black',
+    ring: 'border-black/5',
+    ringAccent: 'border-red/25',
   },
 }
 
@@ -47,16 +47,16 @@ export default function PageHero({
   title,
   subtitle,
   breadcrumb,
-  tone = 'ivory',
+  tone = 'paper',
   media,
   actions,
   className = '',
 }) {
-  const theme = tones[tone] || tones.ivory
+  const theme = tones[tone] || tones.paper
 
   return (
     <section
-      className={`page-hero relative overflow-hidden border-b border-marian/10 ${theme.section} ${className}`}
+      className={`page-hero relative overflow-hidden border-b border-black/10 ${theme.section} ${className}`}
     >
       <div
         className={`pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full border ${theme.ring}`}

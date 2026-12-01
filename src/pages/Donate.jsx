@@ -48,7 +48,7 @@ export default function Donate() {
         }
       />
 
-      <section className="section-padding bg-ivory">
+      <section className="section-padding bg-paper">
         <div className="container-main grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-14">
           <div>
             <SectionHeading
@@ -57,7 +57,7 @@ export default function Donate() {
               description="The work of a prayer community is strengthened by the generosity, commitment and support of its members and friends."
             />
 
-            <p className="mt-4 text-sm leading-8 text-marian">
+            <p className="mt-4 text-sm leading-8 text-black">
               Contributions can help sustain ministry activities, spiritual
               programs and charitable assistance to people in need.
             </p>
@@ -69,18 +69,18 @@ export default function Donate() {
                 return (
                   <article
                     key={item.title}
-                    className="flex items-start gap-4 border border-marian/10 bg-white p-5"
+                    className="flex items-start gap-4 border border-black/10 bg-white p-5"
                   >
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-ivory text-crimson">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-mist text-red">
                       <Icon size={21} strokeWidth={1.5} aria-hidden="true" />
                     </div>
 
                     <div>
-                      <h2 className="font-heading text-2xl leading-tight text-marian">
+                      <h2 className="font-heading text-2xl leading-tight text-black">
                         {item.title}
                       </h2>
 
-                      <p className="mt-1.5 text-sm leading-7 text-marian">
+                      <p className="mt-1.5 text-sm leading-7 text-black">
                         {item.text}
                       </p>
                     </div>
@@ -92,25 +92,25 @@ export default function Donate() {
 
           {/* Giving information — intentionally contains no unverified details */}
           <aside className="lg:sticky lg:top-28">
-            <div className="border border-marian/10 border-t-[3px] border-t-crimson bg-white p-6 sm:p-7">
+            <div className="border border-black/10 border-t-[3px] border-t-red bg-white p-6 sm:p-7">
               <div className="flex items-start gap-3">
                 <Info
                   size={20}
-                  className="mt-0.5 shrink-0 text-crimson"
+                  className="mt-0.5 shrink-0 text-red"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
                 <div>
-                  <h2 className="font-heading text-2xl leading-tight text-marian">
+                  <h2 className="font-heading text-2xl leading-tight text-black">
                     Giving Information
                   </h2>
-                  <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-marian">
+                  <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-black">
                     Awaiting organizational confirmation
                   </p>
                 </div>
               </div>
 
-              <div className="mt-5 space-y-3 text-sm leading-7 text-marian">
+              <div className="mt-5 space-y-3 text-sm leading-7 text-black">
                 <p>
                   Online giving is not available on this website. The ministry
                   has not yet published verified donation account details,
@@ -123,15 +123,15 @@ export default function Donate() {
                 </p>
               </div>
 
-              <div className="mt-5 flex items-start gap-3 border border-marian/10 bg-pale-blue/45 px-4 py-3">
+              <div className="mt-5 flex items-start gap-3 border border-black/10 bg-mist/45 px-4 py-3">
                 <ShieldCheck
                   size={18}
-                  className="mt-0.5 shrink-0 text-marian"
+                  className="mt-0.5 shrink-0 text-black"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
 
-                <p className="text-xs leading-6 text-marian">
+                <p className="text-xs leading-6 text-black">
                   This website does not process payments or collect financial
                   information.
                 </p>
@@ -143,15 +143,15 @@ export default function Donate() {
               </ButtonLink>
             </div>
 
-            <div className="mt-5 flex items-center gap-4 border border-marian/10 bg-pale-blue/45 p-5">
+            <div className="mt-5 flex items-center gap-4 border border-black/10 bg-mist/45 p-5">
               <HandHeart
                 size={26}
-                className="shrink-0 text-crimson"
+                className="shrink-0 text-red"
                 strokeWidth={1.3}
                 aria-hidden="true"
               />
 
-              <p className="font-heading text-lg italic leading-snug text-marian">
+              <p className="font-heading text-lg italic leading-snug text-black">
                 “Give, and it will be given to you.”
               </p>
             </div>
@@ -160,7 +160,7 @@ export default function Donate() {
       </section>
 
       {/* Quiet stewardship panel */}
-      <section className="section-padding-sm bg-pale-blue/45">
+      <section className="section-padding-sm bg-mist/45">
         <div className="container-main grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <ImagePlaceholder
             label="Supporting Our Ministry"
@@ -170,11 +170,11 @@ export default function Donate() {
           <div>
             <span className="eyebrow">Stewardship</span>
 
-            <h2 className="heading-serif mt-3 text-[clamp(1.9rem,3.6vw,2.8rem)] text-marian">
+            <h2 className="heading-serif mt-3 text-[clamp(1.9rem,3.6vw,2.8rem)] text-black">
               Giving should always be clear and trustworthy.
             </h2>
 
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-marian">
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-black">
               Confirmed giving instructions will be added to this page after
               approval by the ministry. Until then, please do not send
               contributions to unverified account details.
@@ -193,7 +193,7 @@ export default function Donate() {
         text="Contact the ministry for confirmed donation instructions and information about supporting its work."
         primary={{ to: '/contact', label: 'Contact the Ministry' }}
         secondary={{ to: '/ministry', label: 'Our Ministry' }}
-        variant="marian"
+        variant="black"
       />
     </>
   )

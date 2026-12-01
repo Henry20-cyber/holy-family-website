@@ -45,7 +45,7 @@ export default function Ministry() {
         title="Our Ministry"
         subtitle="Faith that begins in the home and reaches the wider community."
         breadcrumb="Our Ministry"
-        tone="ivory"
+        tone="paper"
         actions={
           <>
             <ButtonLink to="/programs">
@@ -60,13 +60,13 @@ export default function Ministry() {
         media={
           <ImagePlaceholder
             label="Ministry and Prayer"
-            className="h-[clamp(260px,46vh,390px)] rounded-t-[46%] border border-marian/25"
+            className="h-[clamp(260px,46vh,390px)] rounded-t-[46%] border border-black/25"
           />
         }
       />
 
       {/* Introduction */}
-      <section className="section-padding bg-ivory">
+      <section className="section-padding bg-paper">
         <div className="container-main grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
           <div>
             <SectionHeading
@@ -75,7 +75,7 @@ export default function Ministry() {
               description="The Holy Family Novena Prayer Group brings families together through prayer, consecration, spiritual formation and charitable service."
             />
 
-            <p className="mt-4 text-sm leading-8 text-marian">
+            <p className="mt-4 text-sm leading-8 text-black">
               Our activities are designed to help individuals and families
               deepen their relationship with God and live out their Christian
               faith.
@@ -86,7 +86,7 @@ export default function Ministry() {
                 (item) => (
                   <span
                     key={item}
-                    className="border border-marian/15 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-marian"
+                    className="border border-black/15 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-black"
                   >
                     {item}
                   </span>
@@ -95,28 +95,28 @@ export default function Ministry() {
             </div>
           </div>
 
-          <div className="border border-marian/10 bg-pale-blue/50 p-6 sm:p-8">
+          <div className="border border-black/10 bg-mist/50 p-6 sm:p-8">
             <Cross
               size={26}
-              className="text-crimson"
+              className="text-red"
               strokeWidth={1.3}
               aria-hidden="true"
             />
 
-            <p className="mt-4 font-heading text-[clamp(1.5rem,2.7vw,2rem)] italic leading-snug text-marian">
+            <p className="mt-4 font-heading text-[clamp(1.5rem,2.7vw,2rem)] italic leading-snug text-black">
               “Bringing the Church back to the family through consecration.”
             </p>
 
             <div className="mt-5">
-              <Ornament tone="crimson" />
+              <Ornament tone="red" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Home consecration feature */}
-      <section className="overflow-hidden bg-pale-blue/55">
-        <div className="grid lg:grid-cols-2">
+      <section className="overflow-hidden bg-mist/55">
+        <div className="grid flex-1 lg:grid-cols-2">
           <ImagePlaceholder
             label="Home consecration ceremony"
             className="min-h-[300px] lg:min-h-[450px]"
@@ -126,11 +126,11 @@ export default function Ministry() {
             <div className="max-w-lg">
               <span className="eyebrow">The heart of our charism</span>
 
-              <h2 className="heading-serif mt-4 text-[clamp(2rem,4vw,3.2rem)] text-marian">
+              <h2 className="heading-serif mt-4 text-[clamp(2rem,4vw,3.2rem)] text-black">
                 Home Consecration
               </h2>
 
-              <p className="mt-4 text-sm leading-8 text-marian">
+              <p className="mt-4 text-sm leading-8 text-black">
                 Families are encouraged to consecrate their homes to the Sacred
                 Heart of Jesus and the Immaculate Heart of Mary, making their
                 homes places of prayer and devotion.
@@ -144,11 +144,11 @@ export default function Ministry() {
                 ].map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-3 text-sm text-marian"
+                    className="flex items-start gap-3 text-sm text-black"
                   >
                     <Cross
                       size={14}
-                      className="mt-1 shrink-0 text-crimson"
+                      className="mt-1 shrink-0 text-red"
                       strokeWidth={1.6}
                       aria-hidden="true"
                     />
@@ -167,7 +167,7 @@ export default function Ministry() {
       </section>
 
       {/* Ministry areas */}
-      <section className="section-padding bg-ivory">
+      <section className="section-padding bg-paper">
         <div className="container-main">
           <SectionHeading
             eyebrow="Ways we serve"
@@ -183,16 +183,16 @@ export default function Ministry() {
               return (
                 <article key={item.title} className="card-sacred group p-6">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-ivory text-crimson transition-colors duration-300 group-hover:bg-crimson group-hover:text-white">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-mist text-red transition-colors duration-300 group-hover:bg-red group-hover:text-white">
                       <Icon size={22} strokeWidth={1.5} aria-hidden="true" />
                     </div>
 
                     <div>
-                      <h3 className="font-heading text-2xl leading-tight text-marian">
+                      <h3 className="font-heading text-2xl leading-tight text-black">
                         {item.title}
                       </h3>
 
-                      <p className="mt-2 text-sm leading-7 text-marian">
+                      <p className="mt-2 text-sm leading-7 text-black">
                         {item.text}
                       </p>
                     </div>
@@ -202,16 +202,16 @@ export default function Ministry() {
             })}
           </div>
 
-          <div className="mt-8 flex flex-col items-center justify-between gap-5 border border-marian/10 bg-white px-6 py-6 sm:flex-row">
+          <div className="mt-8 flex flex-col items-center justify-between gap-5 border border-black/10 bg-white px-6 py-6 sm:flex-row">
             <div className="flex items-center gap-4">
               <Sparkles
                 size={24}
-                className="shrink-0 text-marian"
+                className="shrink-0 text-black"
                 strokeWidth={1.3}
                 aria-hidden="true"
               />
 
-              <p className="text-sm leading-7 text-marian">
+              <p className="text-sm leading-7 text-black">
                 Every act of prayer and service is offered for the glory of God
                 and the good of the family.
               </p>
@@ -231,7 +231,7 @@ export default function Ministry() {
         text="Discover the different ways to participate in the spiritual life of our community."
         primary={{ to: '/contact', label: 'Contact the Ministry' }}
         secondary={{ to: '/novenas', label: 'Explore Novenas' }}
-        variant="marian"
+        variant="black"
       />
     </>
   )

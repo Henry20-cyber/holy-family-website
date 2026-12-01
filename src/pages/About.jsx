@@ -50,7 +50,7 @@ export default function About() {
         title="About Our Ministry"
         subtitle="A family rooted in faith, prayer and consecration."
         breadcrumb="About Us"
-        tone="ivory"
+        tone="paper"
         actions={
           <ButtonLink to="/contact">
             Connect With Us
@@ -60,13 +60,13 @@ export default function About() {
         media={
           <ImagePlaceholder
             label="Our Prayer Community"
-            className="h-[clamp(260px,46vh,390px)] rounded-t-[46%] border border-marian/25"
+            className="h-[clamp(260px,46vh,390px)] rounded-t-[46%] border border-black/25"
           />
         }
       />
 
       {/* Identity, mission and charism */}
-      <section className="section-padding bg-ivory">
+      <section className="section-padding bg-paper">
         <div className="container-main grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-14">
           <div className="lg:sticky lg:top-28">
             <SectionHeading
@@ -75,21 +75,21 @@ export default function About() {
               description="The Holy Family Novena Prayer Group is a Catholic prayer community committed to strengthening Christian families through prayer, spiritual formation and consecration."
             />
 
-            <p className="mt-4 text-sm leading-8 text-marian">
+            <p className="mt-4 text-sm leading-8 text-black">
               Our mission is to bring the Church back to the family by
               encouraging homes to become places of prayer, love, faith and
               devotion to the Sacred Heart of Jesus and the Immaculate Heart of
               Mary.
             </p>
 
-            <blockquote className="mt-6 border-l-[3px] border-crimson bg-white px-5 py-4">
-              <p className="font-heading text-[1.65rem] italic leading-snug text-marian">
+            <blockquote className="mt-6 border-l-[3px] border-red bg-white px-5 py-4">
+              <p className="font-heading text-[1.65rem] italic leading-snug text-black">
                 “Bringing the Church back to the family through consecration.”
               </p>
             </blockquote>
 
             <div className="mt-6">
-              <Ornament tone="crimson" />
+              <Ornament tone="red" />
             </div>
           </div>
 
@@ -100,16 +100,16 @@ export default function About() {
               return (
                 <article key={item.title} className="card-sacred group p-5 sm:p-6">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-ivory text-crimson transition-colors duration-300 group-hover:bg-crimson group-hover:text-white">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-mist text-red transition-colors duration-300 group-hover:bg-red group-hover:text-white">
                       <Icon size={21} strokeWidth={1.5} aria-hidden="true" />
                     </div>
 
                     <div>
-                      <h3 className="font-heading text-2xl leading-tight text-marian">
+                      <h3 className="font-heading text-2xl leading-tight text-black">
                         {item.title}
                       </h3>
 
-                      <p className="mt-2 text-sm leading-7 text-marian">
+                      <p className="mt-2 text-sm leading-7 text-black">
                         {item.text}
                       </p>
                     </div>
@@ -122,7 +122,7 @@ export default function About() {
       </section>
 
       {/* Spiritual foundation */}
-      <section className="section-padding bg-marian">
+      <section className="section-padding bg-dark-red">
         <div className="container-main">
           <SectionHeading
             eyebrow="Our spiritual foundation"
@@ -149,7 +149,7 @@ export default function About() {
                   />
 
                   <div
-                    className="mx-auto mt-4 h-[2px] w-8 bg-crimson"
+                    className="mx-auto mt-4 h-[2px] w-8 bg-red"
                     aria-hidden="true"
                   />
 

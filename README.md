@@ -41,18 +41,19 @@ npm run lint
 
 The approved palette and typography are defined once in `src/index.css`:
 
-- Warm Ivory `#F7F3ED` — primary background (60%)
-- Bright Marian Blue `#2D6CC0` — structure, icons, secondary detail (30%)
-- Cardinal Red `#B82035` — lines, active indicators, key accents (10%)
+- Bright Red `#FF0000` — primary identity, accents, rules, active states
+- Deep Red `#BC0202` — buttons, cards and interactive elements
+- Dark Red `#830000` — deeper section surfaces and depth
+- Black `#000000` — foundation, header, footer and selected dark surfaces
 
-Supporting tints and shades only:
+Neutrals:
 
-- Burgundy `#6B2938` — pressed/hover state for crimson buttons
-- Pale Blue `#ECF2FA` — quiet blue-tinted surface
+- White `#FFFFFF` — primary page background and cards
+- Mist `#F4F4F4` — quiet section and placeholder surface
 
 Headings: Cormorant Garamond. Body: Inter.
 
-Use the Tailwind tokens (`bg-ivory`, `text-marian`, `bg-crimson`, etc.) rather than new colour values. The palette has no warm metallic accent: use white for detail on blue surfaces, crimson for decorative rules and active states, and Marian Blue for icons.
+Use the Tailwind tokens (`bg-red`, `text-deep-red`, `bg-dark-red`, `bg-black`, `bg-mist`, etc.) rather than new colour values. Keep bright red for accents and detail; use deep red where white text must sit on a filled control, and white or black text chosen by contrast. The palette has no gold, yellow, blue or gradients.
 
 ## Replacing image placeholders
 

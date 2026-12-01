@@ -1,6 +1,6 @@
 /**
  * Consistent section heading used across the site.
- * `tone="dark"` is for Marian Blue backgrounds.
+ * `tone="dark"` is for black and dark red backgrounds.
  */
 export default function SectionHeading({
   eyebrow,
@@ -18,7 +18,7 @@ export default function SectionHeading({
     <div className={`${centered ? 'mx-auto text-center' : ''} ${className}`}>
       {eyebrow && (
         <span
-          className={`eyebrow ${dark ? 'eyebrow-light' : 'text-crimson'} ${
+          className={`eyebrow ${dark ? 'eyebrow-light' : 'text-deep-red'} ${
             centered ? 'justify-center' : ''
           }`}
         >
@@ -28,7 +28,7 @@ export default function SectionHeading({
 
       <h2
         className={`heading-serif mt-4 text-[clamp(2rem,4vw,3.35rem)] ${
-          dark ? 'text-white' : 'text-marian'
+          dark ? 'text-white' : 'text-black'
         } ${titleClassName}`}
       >
         {title}
@@ -37,7 +37,7 @@ export default function SectionHeading({
       {description && (
         <p
           className={`mt-4 text-sm leading-7 sm:text-[15px] ${
-            dark ? 'text-white/90' : 'text-marian'
+            dark ? 'text-white/90' : 'text-black'
           } ${centered ? 'mx-auto max-w-2xl' : 'max-w-2xl'}`}
         >
           {description}

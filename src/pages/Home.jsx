@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -85,90 +86,159 @@ const missionPoints = [
   },
 ]
 
+const heroSlides = [
+  {
+    src: `${import.meta.env.BASE_URL}image(01).jpeg`,
+    ratio: '503 / 504',
+    desktop: 'center 42%',
+    tablet: 'center 40%',
+    mobile: 'center 45%',
+  },
+  {
+    src: `${import.meta.env.BASE_URL}images (02).jpeg`,
+    ratio: '495 / 619',
+    desktop: 'center 30%',
+    tablet: 'center 28%',
+    mobile: 'center 30%',
+  },
+  {
+    src: `${import.meta.env.BASE_URL}image (03).jpeg`,
+    ratio: '654 / 872',
+    desktop: 'center 28%',
+    tablet: 'center 26%',
+    mobile: 'center 30%',
+  },
+]
+
+const SLIDE_INTERVAL = 6000
+
 export default function Home() {
+  const [activeSlide, setActiveSlide] = useState(0)
+  const [reducedMotion, setReducedMotion] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+
+  // Track the user's motion preference live, including mid-session changes.
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const handleChange = (event) => setReducedMotion(event.matches)
+
+    query.addEventListener('change', handleChange)
+    return () => query.removeEventListener('change', handleChange)
+  }, [])
+
+  // Advance the slideshow every six seconds. Cleaned up on unmount.
+  useEffect(() => {
+    if (reducedMotion) return undefined
+
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % heroSlides.length)
+    }, SLIDE_INTERVAL)
+
+    return () => window.clearInterval(timer)
+  }, [reducedMotion])
+
+  // Warm the browser cache so each crossfade is instant.
+  useEffect(() => {
+    heroSlides.forEach(({ src }) => {
+      const image = new Image()
+      image.src = src
+    })
+  }, [])
+
   return (
     <>
-      {/* HERO — WARM IVORY */}
-      <section className="home-hero relative overflow-hidden bg-ivory">
-        <div
-          className="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full border border-marian/5"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-pale-blue/50 blur-3xl"
-          aria-hidden="true"
-        />
+      {/* HERO — ANIMATED SLIDESHOW */}
+      <section className="home-hero relative overflow-hidden bg-black">
+        <div className="hero-bg" aria-hidden="true">
+          {heroSlides.map((slide, index) => (
+            <div
+              key={slide.src}
+              className={`hero-slide${index === activeSlide ? ' is-active' : ''}`}
+              style={{
+                '--hero-pos': slide.desktop,
+                '--hero-pos-tablet': slide.tablet,
+                '--hero-pos-mobile': slide.mobile,
+                '--hero-ratio': slide.ratio,
+              }}
+            >
+              {/* Enlarged, blurred copy fills the space around the portrait image. */}
+              <img
+                src={slide.src}
+                alt=""
+                className="hero-slide-fill"
+                draggable="false"
+                decoding="async"
+              />
 
-        <div className="container-main relative z-10 grid items-center gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14">
-          <div className="relative z-10">
-            <span className="eyebrow">Faith · Family · Consecration</span>
+              {/* Sharp foreground image; contained on phones so nothing is cut off. */}
+              <img
+                src={slide.src}
+                alt=""
+                className="hero-slide-image"
+                draggable="false"
+                decoding="async"
+              />
+            </div>
+          ))}
 
-            <h1 className="heading-serif mt-5 max-w-2xl text-[clamp(2.7rem,6.4vw,4.9rem)] text-marian">
-              Bringing the Church Back to the{' '}
-              <span className="italic text-crimson">Family.</span>
+          <div className="hero-scrim" />
+        </div>
+
+        <div className="container-main hero-content">
+          <div className="mx-auto max-w-4xl text-center">
+            <span className="eyebrow eyebrow-light hero-reveal hero-rise-1">
+              Faith · Family · Consecration
+            </span>
+
+            <h1 className="heading-serif mt-6 text-[clamp(2.6rem,6vw,4.8rem)] text-white">
+              <span className="hero-reveal hero-rise-2 block">
+                Bringing the Church Back to the
+              </span>
+              <span className="hero-reveal hero-rise-3 mt-1 block italic">
+                Family.
+              </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-sm leading-8 text-marian md:text-base">
+            <p className="hero-lede hero-reveal hero-rise-4 mx-auto mt-6 max-w-2xl text-sm leading-8 text-white/90 md:text-base">
               A Catholic family prayer community dedicated to strengthening
               Christian homes through consecration, prayer, spiritual formation
               and charitable service.
             </p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              <ButtonLink to="/about">
+            <div className="hero-actions hero-reveal hero-rise-5 mt-8 flex flex-wrap items-center justify-center gap-3">
+              <ButtonLink
+                to="/about"
+                className="w-full justify-center md:w-auto"
+              >
                 Discover Our Mission
                 <ArrowRight size={16} aria-hidden="true" />
               </ButtonLink>
 
-              <ButtonLink to="/contact" variant="outline">
+              <ButtonLink
+                to="/contact"
+                variant="light"
+                className="w-full justify-center md:w-auto"
+              >
                 Connect With Us
               </ButtonLink>
             </div>
 
-            <div className="mt-8 flex items-center gap-4 border-t border-marian/15 pt-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-crimson/40 text-crimson">
-                <Heart size={17} aria-hidden="true" />
-              </div>
+            <div className="hero-quote hero-reveal hero-rise-6 mx-auto mt-9 flex max-w-xl flex-col items-center gap-3 border-t border-white/25 pt-6">
+              <Heart size={18} className="text-white/80" aria-hidden="true" />
 
-              <p className="max-w-xs font-heading text-lg italic leading-snug text-marian">
+              <p className="font-heading text-lg italic leading-snug text-white/90">
                 “There is truly no greater source of treasure for the family.”
               </p>
-            </div>
-          </div>
-
-          <div className="relative mx-auto w-full max-w-[500px]">
-            <div
-              className="absolute -inset-3 rounded-t-[48%] border border-crimson/30"
-              aria-hidden="true"
-            />
-
-            <ImagePlaceholder
-              label="Holy Family hero photograph"
-              className="relative h-[clamp(280px,52vh,500px)] rounded-t-[48%] rounded-b-sm"
-              iconSize={58}
-            />
-
-            <div className="absolute -bottom-4 left-3 hidden border border-marian/10 bg-white px-5 py-4 shadow-md shadow-marian/5 sm:block lg:-left-5">
-              <p className="font-heading text-2xl leading-none text-marian">
-                Faith
-              </p>
-              <p className="mt-1 text-[8px] font-semibold uppercase tracking-[0.18em] text-crimson">
-                At the heart of every home
-              </p>
-            </div>
-
-            <div
-              className="absolute -right-2 top-6 flex h-12 w-12 items-center justify-center rounded-full border border-crimson/30 bg-ivory text-crimson sm:-right-4"
-              aria-hidden="true"
-            >
-              <Cross size={20} strokeWidth={1.3} />
             </div>
           </div>
         </div>
       </section>
 
-      {/* INTRODUCTION — IVORY */}
-      <section className="section-padding bg-ivory">
+      {/* INTRODUCTION — WHITE */}
+      <section className="section-padding bg-paper">
         <div className="container-main grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="relative">
             <ImagePlaceholder
@@ -177,7 +247,7 @@ export default function Home() {
             />
 
             <div
-              className="absolute -bottom-5 -right-4 hidden h-28 w-28 border-[7px] border-ivory bg-crimson/10 md:block"
+              className="absolute -bottom-5 -right-4 hidden h-28 w-28 border-[7px] border-paper bg-red/10 md:block"
               aria-hidden="true"
             />
           </div>
@@ -189,7 +259,7 @@ export default function Home() {
               description="The Holy Family Novena Prayer Group brings Catholic families together to share the Word of God, grow in holiness and strengthen the spiritual foundation of their homes."
             />
 
-            <p className="mt-4 text-sm leading-8 text-marian">
+            <p className="mt-4 text-sm leading-8 text-black">
               Through monthly gatherings, Eucharistic celebrations, home
               consecration and family devotions, we seek to make faith an
               active and meaningful part of everyday family life.
@@ -199,7 +269,7 @@ export default function Home() {
               {['Prayer', 'Formation', 'Service'].map((item) => (
                 <span
                   key={item}
-                  className="border border-marian/15 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-marian"
+                  className="border border-black/15 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-black"
                 >
                   {item}
                 </span>
@@ -214,8 +284,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* MISSION STRIP — MARIAN BLUE */}
-      <section className="border-y border-white/10 bg-marian">
+      {/* MISSION STRIP — DARK RED */}
+      <section className="border-y border-white/10 bg-dark-red">
         <div className="container-main py-9 sm:py-11">
           <div className="grid gap-8 text-center sm:grid-cols-3 sm:gap-4 sm:divide-x sm:divide-white/10">
             {missionPoints.map((item) => {
@@ -234,7 +304,7 @@ export default function Home() {
                   />
 
                   <div
-                    className="mt-3 h-[2px] w-7 bg-crimson"
+                    className="mt-3 h-[2px] w-7 bg-red"
                     aria-hidden="true"
                   />
 
@@ -252,8 +322,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* APOSTOLATES — IVORY */}
-      <section className="section-padding bg-ivory">
+      {/* APOSTOLATES — WHITE */}
+      <section className="section-padding bg-paper">
         <div className="container-main">
           <SectionHeading
             eyebrow="Our spiritual mission"
@@ -271,20 +341,20 @@ export default function Home() {
                   key={item.title}
                   className="card-sacred group relative p-6"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center bg-ivory text-crimson transition-colors duration-300 group-hover:bg-crimson group-hover:text-white">
+                  <div className="flex h-11 w-11 items-center justify-center bg-mist text-red transition-colors duration-300 group-hover:bg-red group-hover:text-white">
                     <Icon size={21} strokeWidth={1.5} aria-hidden="true" />
                   </div>
 
-                  <h3 className="mt-5 font-heading text-2xl leading-tight text-marian">
+                  <h3 className="mt-5 font-heading text-2xl leading-tight text-black">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2.5 text-xs leading-7 text-marian">
+                  <p className="mt-2.5 text-xs leading-7 text-black">
                     {item.description}
                   </p>
 
                   <div
-                    className="mt-5 h-px w-8 bg-crimson/40 transition-all duration-300 group-hover:w-14 group-hover:bg-crimson"
+                    className="mt-5 h-px w-8 bg-red/40 transition-all duration-300 group-hover:w-14 group-hover:bg-red"
                     aria-hidden="true"
                   />
                 </article>
@@ -294,9 +364,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* HOME CONSECRATION — PALE BLUE */}
-      <section className="overflow-hidden bg-pale-blue/55">
-        <div className="grid lg:grid-cols-2">
+      {/* HOME CONSECRATION — MIST */}
+      <section className="overflow-hidden bg-mist/55">
+        <div className="grid flex-1 lg:grid-cols-2">
           <ImagePlaceholder
             label="Home consecration ceremony"
             className="min-h-[300px] lg:min-h-[460px]"
@@ -306,11 +376,11 @@ export default function Home() {
             <div className="max-w-lg">
               <span className="eyebrow">The heart of our charism</span>
 
-              <h2 className="heading-serif mt-4 text-[clamp(2rem,4vw,3.2rem)] text-marian">
+              <h2 className="heading-serif mt-4 text-[clamp(2rem,4vw,3.2rem)] text-black">
                 Consecrating Our Homes to Christ
               </h2>
 
-              <p className="mt-4 text-sm leading-8 text-marian">
+              <p className="mt-4 text-sm leading-8 text-black">
                 Through the enthronement of the Sacred Heart of Jesus and the
                 Immaculate Heart of Mary, families are encouraged to establish
                 a home sanctuary dedicated to prayer, devotion and Christian
@@ -325,11 +395,11 @@ export default function Home() {
                 ].map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-3 text-sm text-marian"
+                    className="flex items-start gap-3 text-sm text-black"
                   >
                     <Cross
                       size={14}
-                      className="mt-1 shrink-0 text-crimson"
+                      className="mt-1 shrink-0 text-red"
                       strokeWidth={1.6}
                       aria-hidden="true"
                     />
@@ -347,8 +417,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PROGRAMS — IVORY */}
-      <section className="section-padding bg-ivory">
+      {/* PROGRAMS — WHITE */}
+      <section className="section-padding bg-paper">
         <div className="container-main">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <SectionHeading
@@ -370,26 +440,26 @@ export default function Home() {
               return (
                 <article
                   key={program.number}
-                  className="group border border-marian/10 border-t-[3px] border-t-crimson bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-sacred sm:p-7"
+                  className="group border border-black/10 border-t-[3px] border-t-red bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-sacred sm:p-7"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-heading text-4xl text-crimson/35">
+                    <span className="font-heading text-4xl text-red/35">
                       {program.number}
                     </span>
 
                     <Icon
                       size={24}
-                      className="text-marian"
+                      className="text-black"
                       strokeWidth={1.4}
                       aria-hidden="true"
                     />
                   </div>
 
-                  <h3 className="mt-5 font-heading text-[1.75rem] leading-tight text-marian">
+                  <h3 className="mt-5 font-heading text-[1.75rem] leading-tight text-black">
                     {program.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-7 text-marian">
+                  <p className="mt-3 text-sm leading-7 text-black">
                     {program.description}
                   </p>
 
@@ -404,8 +474,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* LETTERS TO GOD — MARIAN BLUE */}
-      <section className="relative overflow-hidden bg-marian py-12 text-white sm:py-14">
+      {/* LETTERS TO GOD — BLACK */}
+      <section className="relative overflow-hidden bg-black py-12 text-white sm:py-14">
         <div
           className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full border border-white/10"
           aria-hidden="true"
@@ -423,7 +493,7 @@ export default function Home() {
               The Annual Letters to God
             </h2>
 
-            <div className="mt-4 h-[3px] w-14 bg-crimson" aria-hidden="true" />
+            <div className="mt-4 h-[3px] w-14 bg-red" aria-hidden="true" />
 
             <p className="mt-4 max-w-xl text-sm leading-8 text-white/90">
               At the beginning of each year, members write personal letters
@@ -438,30 +508,30 @@ export default function Home() {
           </div>
 
           <div className="flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[290px] rotate-2 border border-white/40 bg-ivory p-7 text-center shadow-2xl shadow-black/20">
+            <div className="relative w-full max-w-[290px] rotate-2 border border-white/40 bg-paper p-7 text-center shadow-2xl shadow-black/20">
               <span
-                className="absolute inset-3 border border-marian/10"
+                className="absolute inset-3 border border-black/10"
                 aria-hidden="true"
               />
 
               <div className="relative">
                 <BookOpen
                   size={42}
-                  className="mx-auto text-crimson"
+                  className="mx-auto text-red"
                   strokeWidth={1.1}
                   aria-hidden="true"
                 />
 
-                <p className="heading-serif mt-4 text-[2.15rem] leading-none text-marian">
+                <p className="heading-serif mt-4 text-[2.15rem] leading-none text-black">
                   Letters of Faith
                 </p>
 
-                <p className="mt-3 text-[8px] font-semibold uppercase tracking-[0.2em] text-marian">
+                <p className="mt-3 text-[8px] font-semibold uppercase tracking-[0.2em] text-black">
                   Prayer · Hope · Trust
                 </p>
 
                 <Sparkles
-                  className="mx-auto mt-4 text-crimson"
+                  className="mx-auto mt-4 text-red"
                   size={18}
                   aria-hidden="true"
                 />
@@ -471,35 +541,35 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOUNDER — IVORY */}
-      <section className="section-padding bg-ivory">
+      {/* FOUNDER — WHITE */}
+      <section className="section-padding bg-paper">
         <div className="container-main grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <ImagePlaceholder
             label="Father Christopher Onyenobi portrait"
-            className="h-[min(50vh,410px)] min-h-[260px] rounded-t-[140px] border border-marian/25"
+            className="h-[min(50vh,410px)] min-h-[260px] rounded-t-[140px] border border-black/25"
           />
 
           <div>
             <span className="eyebrow">Spiritual leadership</span>
 
-            <h2 className="heading-serif mt-4 text-[clamp(2rem,4vw,3.2rem)] text-marian">
+            <h2 className="heading-serif mt-4 text-[clamp(2rem,4vw,3.2rem)] text-black">
               A Message from Our Founder
             </h2>
 
-            <p className="mt-4 text-sm leading-8 text-marian">
+            <p className="mt-4 text-sm leading-8 text-black">
               Father Christopher Onyenobi is associated with the founding and
               spiritual leadership of the Holy Family Novena Prayer Group. His
               approved biography and welcome message will be presented here.
             </p>
 
-            <div className="mt-4 border-l-2 border-crimson bg-white/60 px-4 py-3">
-              <p className="text-xs leading-6 text-marian">
+            <div className="mt-4 border-l-2 border-red bg-white/60 px-4 py-3">
+              <p className="text-xs leading-6 text-black">
                 Founder biography pending organizational confirmation.
               </p>
             </div>
 
             <div className="mt-6">
-              <Ornament tone="crimson" />
+              <Ornament tone="red" />
             </div>
 
             <ButtonLink to="/founder" variant="outline" className="mt-6">
@@ -510,13 +580,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DONATION CTA — IVORY */}
-      <section className="bg-pale-blue/45 section-padding-sm">
+      {/* DONATION CTA — WHITE */}
+      <section className="bg-mist/45 section-padding-sm">
         <div className="container-main">
-          <div className="border border-marian/10 bg-white/70 px-6 py-9 text-center sm:px-10 sm:py-10">
+          <div className="border border-black/10 bg-white/70 px-6 py-9 text-center sm:px-10 sm:py-10">
             <HandHeart
               size={34}
-              className="mx-auto text-crimson"
+              className="mx-auto text-red"
               strokeWidth={1.3}
               aria-hidden="true"
             />
@@ -525,11 +595,11 @@ export default function Home() {
               Share in our mission
             </span>
 
-            <h2 className="heading-serif mx-auto mt-3 max-w-2xl text-[clamp(2rem,4vw,3rem)] text-marian">
+            <h2 className="heading-serif mx-auto mt-3 max-w-2xl text-[clamp(2rem,4vw,3rem)] text-black">
               Help Us Extend the Love of Christ
             </h2>
 
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-marian">
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-black">
               Your generosity supports the spiritual programs and charitable
               activities of the ministry.
             </p>
@@ -542,13 +612,13 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CONTACT CTA — IVORY */}
-      <section className="border-t border-marian/10 bg-ivory py-10 sm:py-12">
+      {/* CONTACT CTA — WHITE */}
+      <section className="border-t border-black/10 bg-paper py-10 sm:py-12">
         <div className="container-main flex flex-col items-center justify-between gap-5 text-center md:flex-row md:text-left">
           <div>
             <span className="eyebrow">You are welcome here</span>
 
-            <h2 className="heading-serif mt-3 text-[clamp(1.8rem,3.4vw,2.5rem)] text-marian">
+            <h2 className="heading-serif mt-3 text-[clamp(1.8rem,3.4vw,2.5rem)] text-black">
               Let Us Grow Together in Faith.
             </h2>
           </div>

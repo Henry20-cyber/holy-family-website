@@ -1,20 +1,22 @@
-
 @import "tailwindcss";
 
 @theme {
-  /* Approved brand palette: ivory 60 / Marian blue 30 / cardinal red 10 */
-  --color-ivory: #F7F3ED;
-  --color-marian: #2D6CC0;
-  --color-crimson: #B82035;
+  /* Approved brand palette
+     Bright Red is the primary identity colour, supported by Deep Red and
+     Dark Red, with Black as the foundation. */
+  --color-red: #FF0000;
+  --color-deep-red: #BC0202;
+  --color-dark-red: #830000;
+  --color-black: #000000;
 
-  /* Supporting tints and shades only — no additional accent colour */
-  --color-burgundy: #6B2938;
-  --color-pale-blue: #ECF2FA;
+  /* Neutrals: white paper and a black tint for quiet section surfaces */
+  --color-paper: #FFFFFF;
+  --color-mist: #F4F4F4;
 
   --font-heading: "Cormorant Garamond", "Times New Roman", serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-sacred: 0 24px 60px -42px rgb(45 108 192 / 0.55);
+  --shadow-sacred: 0 24px 60px -42px rgb(0 0 0 / 0.45);
 }
 
 /* ========================================
@@ -25,8 +27,8 @@
   --header-height: 82px;
 
   font-family: var(--font-body);
-  color: var(--color-marian);
-  background: var(--color-ivory);
+  color: var(--color-black);
+  background: var(--color-paper);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -50,7 +52,7 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   overflow-x: hidden;
-  background: var(--color-ivory);
+  background: var(--color-paper);
 }
 
 body,
@@ -78,17 +80,17 @@ svg {
 }
 
 ::selection {
-  background: var(--color-crimson);
-  color: white;
+  background: var(--color-red);
+  color: var(--color-black);
 }
 
 /* Visible focus for every interactive element.
-   The crimson outline marks the control; the white halo keeps it
-   legible when the control sits on a Marian Blue surface. */
+   Bright red marks the control; the white halo keeps it legible when the
+   control sits on a black or dark red surface. */
 :where(a, button, [role="button"], input, textarea, select, summary):focus-visible {
-  outline: 2px solid var(--color-crimson);
+  outline: 2px solid var(--color-red);
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px rgb(255 255 255 / 0.9);
+  box-shadow: 0 0 0 6px rgb(255 255 255 / 0.85);
 }
 
 /* ========================================
@@ -118,12 +120,248 @@ svg {
   padding-block: clamp(42px, 5.5vw, 76px);
 }
 
-/* The homepage hero is viewport-conscious but never forced to 100vh */
-.home-hero {
+/* Every page section fills at least one screen of the area below the
+   sticky header, so heroes and content sections fit the viewport. */
+main > section {
   display: flex;
-  align-items: center;
-  min-height: min(calc(100svh - var(--header-height)), 780px);
+  flex-direction: column;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100svh - var(--header-height));
+}
+
+/* Centre the standard inner container when there is spare vertical room.
+   `margin-block: auto` collapses to 0 when content is taller than the
+   viewport, so long sections never clip at the top. */
+main > section > .container-main,
+main > section > .container-narrow {
+  margin-block: auto;
+}
+
+.home-hero {
   padding-block: clamp(38px, 5vh, 68px);
+}
+
+/* ========================================
+   HOMEPAGE HERO SLIDESHOW
+======================================== */
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  opacity: 0;
+  transition: opacity 1.8s ease-in-out;
+  will-change: opacity;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+}
+
+.hero-slide-fill,
+.hero-slide-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-pos, center);
+}
+
+/* Enlarged, blurred copy that fills the letterbox space on phones. */
+.hero-slide-fill {
+  filter: blur(24px) saturate(0.85);
+  transform: scale(1.2);
+}
+
+.hero-slide-image {
+  animation: hero-kenburns 18s ease-in-out infinite alternate;
+  animation-play-state: paused;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.hero-slide.is-active .hero-slide-image {
+  animation-play-state: running;
+}
+
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1.04);
+  }
+
+  to {
+    transform: scale(1.12);
+  }
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.58);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Staggered entrance for the hero message. */
+.hero-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: hero-rise-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-rise-1 {
+  animation-delay: 0.1s;
+}
+
+.hero-rise-2 {
+  animation-delay: 0.24s;
+}
+
+.hero-rise-3 {
+  animation-delay: 0.4s;
+}
+
+.hero-rise-4 {
+  animation-delay: 0.54s;
+}
+
+.hero-rise-5 {
+  animation-delay: 0.68s;
+}
+
+.hero-rise-6 {
+  animation-delay: 0.82s;
+}
+
+@keyframes hero-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Clear pressed feedback for the hero calls to action. */
+.home-hero .btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Coarse pointers still benefit from comfortable tap targets. */
+.home-hero .btn {
+  min-height: 48px;
+}
+
+@media (min-width: 768px) {
+  /* The cover image already fills the frame on larger screens. */
+  .hero-slide-fill {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-slide-fill,
+  .hero-slide-image {
+    object-position: var(--hero-pos-tablet, var(--hero-pos, center));
+  }
+}
+
+/* Phones: show the whole portrait image, centred, over the blurred fill. */
+@media (max-width: 767px) {
+  .home-hero .hero-content {
+    width: 100%;
+    max-width: none;
+    padding-left: max(22px, env(safe-area-inset-left));
+    padding-right: max(22px, env(safe-area-inset-right));
+  }
+
+  .home-hero {
+    padding-bottom: max(
+      clamp(38px, 5vh, 68px),
+      env(safe-area-inset-bottom, 0px)
+    );
+  }
+
+  .hero-slide-image {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: var(--hero-ratio, 1);
+
+    object-fit: contain;
+    object-position: center;
+    transform: translate(-50%, -50%);
+    animation: none;
+
+    /* Soften the portrait into the blurred backdrop instead of a hard band. */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 8%,
+      black 92%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 8%,
+      black 92%,
+      transparent 100%
+    );
+  }
+
+  .hero-slide-fill {
+    object-position: var(--hero-pos-mobile, var(--hero-pos-tablet, center));
+  }
+}
+
+/* Short phones: tighten the type scale so the CTAs stay near the fold. */
+@media (max-width: 400px) {
+  .home-hero {
+    padding-block: 24px;
+  }
+
+  .home-hero h1 {
+    margin-top: 1rem;
+    font-size: clamp(2rem, 9.2vw, 2.6rem);
+  }
+
+  .home-hero .hero-lede {
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+
+  .home-hero .hero-actions {
+    margin-top: 1.25rem;
+    gap: 0.625rem;
+  }
+
+  .home-hero .hero-quote {
+    margin-top: 1.25rem;
+    padding-top: 0.875rem;
+    gap: 0.5rem;
+  }
 }
 
 /* ========================================
@@ -135,7 +373,8 @@ svg {
   align-items: center;
   gap: 10px;
 
-  color: var(--color-crimson);
+  /* Deep red keeps small uppercase text readable on white. */
+  color: var(--color-deep-red);
 
   font-size: 10px;
   font-weight: 700;
@@ -143,11 +382,12 @@ svg {
   text-transform: uppercase;
 }
 
+/* The rule itself carries the primary bright red. */
 .eyebrow::before {
   content: "";
   width: 26px;
   height: 1px;
-  background: currentColor;
+  background: var(--color-red);
   flex-shrink: 0;
 }
 
@@ -201,50 +441,50 @@ svg {
 }
 
 .btn-primary {
-  background: var(--color-crimson);
-  border-color: var(--color-crimson);
+  background: var(--color-deep-red);
+  border-color: var(--color-deep-red);
   color: white;
 }
 
 .btn-primary:hover {
-  background: var(--color-burgundy);
-  border-color: var(--color-burgundy);
+  background: var(--color-dark-red);
+  border-color: var(--color-dark-red);
   transform: translateY(-2px);
 }
 
 .btn-outline {
-  border-color: rgb(45 108 192 / 0.3);
-  color: var(--color-marian);
+  border-color: rgb(0 0 0 / 0.3);
+  color: var(--color-black);
 }
 
 .btn-outline:hover {
-  background: var(--color-marian);
-  border-color: var(--color-marian);
+  background: var(--color-black);
+  border-color: var(--color-black);
   color: white;
   transform: translateY(-2px);
 }
 
 .btn-light {
-  border-color: rgb(255 255 255 / 0.35);
+  border-color: rgb(255 255 255 / 0.4);
   color: white;
 }
 
 .btn-light:hover {
   background: white;
   border-color: white;
-  color: var(--color-marian);
+  color: var(--color-black);
   transform: translateY(-2px);
 }
 
-.btn-marian {
-  background: var(--color-marian);
-  border-color: var(--color-marian);
+.btn-black {
+  background: var(--color-black);
+  border-color: var(--color-black);
   color: white;
 }
 
-.btn-marian:hover {
-  background: var(--color-burgundy);
-  border-color: var(--color-burgundy);
+.btn-black:hover {
+  background: var(--color-dark-red);
+  border-color: var(--color-dark-red);
   transform: translateY(-2px);
 }
 
@@ -253,7 +493,7 @@ svg {
   align-items: center;
   gap: 8px;
 
-  color: var(--color-crimson);
+  color: var(--color-deep-red);
 
   font-size: 11px;
   font-weight: 700;
@@ -264,7 +504,7 @@ svg {
 }
 
 .text-link:hover {
-  color: var(--color-marian);
+  color: var(--color-black);
 }
 
 .text-link svg {
@@ -281,8 +521,8 @@ svg {
 
 .card-sacred {
   background: white;
-  border: 1px solid rgb(45 108 192 / 0.12);
-  box-shadow: 0 1px 0 rgb(45 108 192 / 0.04);
+  border: 1px solid rgb(0 0 0 / 0.12);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.04);
   transition:
     transform 0.3s ease,
     border-color 0.3s ease,
@@ -291,18 +531,18 @@ svg {
 
 .card-sacred:hover {
   transform: translateY(-3px);
-  border-color: rgb(184 32 53 / 0.35);
+  border-color: rgb(255 0 0 / 0.55);
   box-shadow: var(--shadow-sacred);
 }
 
 /* Kept in the components layer so page-level text utilities can override
-   the ornament colour on blue surfaces. */
+   the ornament colour on dark surfaces. */
 @layer components {
   .ornament {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: var(--color-crimson);
+    color: var(--color-red);
   }
 
   .ornament::before,
@@ -321,20 +561,11 @@ svg {
   }
 }
 
+/* Quiet ruled-paper block used by the Letters to God page.
+   Flat fill and a single bright red rule — no gradients. */
 .paper-lines {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 35px,
-    rgb(45 108 192 / 0.1) 35px,
-    rgb(45 108 192 / 0.1) 36px
-  );
-}
-
-.footer-pattern {
-  background-image:
-    radial-gradient(circle at 12% 15%, rgb(255 255 255 / 0.08), transparent 32%),
-    radial-gradient(circle at 88% 85%, rgb(184 32 53 / 0.16), transparent 30%);
+  background-color: var(--color-mist);
+  border-left: 2px solid var(--color-red);
 }
 
 /* ========================================
@@ -351,27 +582,16 @@ svg {
 
   overflow: hidden;
 
-  background:
-    radial-gradient(circle at 24% 18%, rgb(45 108 192 / 0.14), transparent 38%),
-    radial-gradient(circle at 80% 82%, rgb(236 242 250 / 0.95), transparent 42%),
-    linear-gradient(135deg, #f5f8fc 0%, #eaf0f8 100%);
+  background-color: var(--color-mist);
 
-  color: var(--color-marian);
+  color: rgb(0 0 0 / 0.7);
 }
 
 .placeholder-image::before {
   content: "";
   position: absolute;
   inset: 12px;
-  border: 1px solid rgb(45 108 192 / 0.14);
-  pointer-events: none;
-}
-
-.placeholder-image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 58%, rgb(45 108 192 / 0.16));
+  border: 1px solid rgb(0 0 0 / 0.12);
   pointer-events: none;
 }
 
@@ -389,7 +609,7 @@ svg {
   left: 16px;
   top: -100px;
   z-index: 100;
-  background: var(--color-marian);
+  background: var(--color-black);
   color: white;
   padding: 12px 18px;
   font-size: 12px;
@@ -407,14 +627,12 @@ svg {
 
 @media (max-width: 1024px) {
   .home-hero {
-    min-height: auto;
     padding-block: 44px;
   }
 }
 
 @media (max-height: 760px) and (min-width: 1024px) {
   .home-hero {
-    min-height: auto;
     padding-block: 32px;
   }
 
@@ -498,7 +716,27 @@ svg {
   }
 
   .card-sacred:hover,
-  .btn:hover {
+  .btn:hover,
+  .home-hero .btn:active {
+    transform: none;
+  }
+
+  /* Keep the hero photograph still and reveal all content at once. */
+  .hero-slide {
+    transition: none;
+  }
+
+  .hero-slide-image {
+    animation: none;
+  }
+
+  .hero-slide.is-active {
+    opacity: 1;
+  }
+
+  .hero-reveal {
+    animation: none;
+    opacity: 1;
     transform: none;
   }
 }

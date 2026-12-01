@@ -38,7 +38,7 @@ export default function News() {
         title="News and Updates"
         subtitle="Stay informed about the life of our prayer community."
         breadcrumb="News"
-        tone="ivory"
+        tone="paper"
         actions={
           <ButtonLink to="/contact">
             Contact the Ministry
@@ -47,7 +47,7 @@ export default function News() {
         }
       />
 
-      <section className="section-padding bg-ivory">
+      <section className="section-padding bg-paper">
         <div className="container-main grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:gap-10">
           {/* Latest updates */}
           <div>
@@ -57,9 +57,9 @@ export default function News() {
               description="This is where members and visitors can find announcements, ministry updates, upcoming activities and important information."
             />
 
-            <div className="mt-7 border border-marian/10 bg-white p-6 sm:p-8">
+            <div className="mt-7 border border-black/10 bg-white p-6 sm:p-8">
               <div className="flex flex-col items-center py-6 text-center sm:py-8">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-marian/30 text-crimson">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-black/30 text-red">
                   <Newspaper
                     size={26}
                     strokeWidth={1.2}
@@ -67,11 +67,11 @@ export default function News() {
                   />
                 </div>
 
-                <h2 className="mt-4 font-heading text-[1.9rem] leading-tight text-marian">
+                <h2 className="mt-4 font-heading text-[1.9rem] leading-tight text-black">
                   No announcements have been published yet.
                 </h2>
 
-                <p className="mt-3 max-w-md text-sm leading-7 text-marian">
+                <p className="mt-3 max-w-md text-sm leading-7 text-black">
                   When the ministry publishes confirmed news or event details,
                   they will appear here. No dates or articles are listed until
                   they have been approved.
@@ -90,20 +90,20 @@ export default function News() {
                 return (
                   <article
                     key={item.title}
-                    className="border border-marian/10 bg-white/70 p-5"
+                    className="border border-black/10 bg-white/70 p-5"
                   >
                     <Icon
                       size={21}
-                      className="text-crimson"
+                      className="text-red"
                       strokeWidth={1.4}
                       aria-hidden="true"
                     />
 
-                    <h3 className="mt-3 font-heading text-xl leading-tight text-marian">
+                    <h3 className="mt-3 font-heading text-xl leading-tight text-black">
                       {item.title}
                     </h3>
 
-                    <p className="mt-2 text-xs leading-6 text-marian">
+                    <p className="mt-2 text-xs leading-6 text-black">
                       {item.text}
                     </p>
                   </article>
@@ -114,7 +114,7 @@ export default function News() {
 
           {/* Sidebar */}
           <aside className="space-y-5">
-            <div className="border border-marian/10 bg-marian p-6 text-white">
+            <div className="border border-black/10 bg-black p-6 text-white">
               <Bell
                 size={22}
                 className="text-white"
@@ -141,19 +141,19 @@ export default function News() {
               </ButtonLink>
             </div>
 
-            <div className="border border-marian/10 bg-pale-blue/50 p-6">
+            <div className="border border-black/10 bg-mist/50 p-6">
               <HeartHandshake
                 size={22}
-                className="text-crimson"
+                className="text-red"
                 strokeWidth={1.4}
                 aria-hidden="true"
               />
 
-              <h2 className="mt-4 font-heading text-2xl text-marian">
+              <h2 className="mt-4 font-heading text-2xl text-black">
                 A Note on Updates
               </h2>
 
-              <p className="mt-2 text-sm leading-7 text-marian">
+              <p className="mt-2 text-sm leading-7 text-black">
                 This page will be updated only with verified ministry
                 information. Check back for confirmed announcements and event
                 details.

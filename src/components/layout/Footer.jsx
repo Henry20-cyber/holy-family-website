@@ -27,8 +27,8 @@ const ministryLinks = [
 
 function Footer() {
   return (
-    <footer className="footer-pattern relative overflow-hidden bg-marian text-white">
-      <div className="h-[3px] w-full bg-crimson" />
+    <footer className="relative overflow-hidden bg-black text-white">
+      <div className="h-[3px] w-full bg-red" />
 
       <div
         className="pointer-events-none absolute -right-24 top-10 h-72 w-72 rounded-full border border-white/5"
@@ -82,7 +82,7 @@ function Footer() {
               Explore
             </h3>
 
-            <div className="mt-4 h-[2px] w-8 bg-crimson" aria-hidden="true" />
+            <div className="mt-4 h-[2px] w-8 bg-red" aria-hidden="true" />
 
             <ul className="mt-4 space-y-2.5">
               {exploreLinks.map((item) => (
@@ -104,7 +104,7 @@ function Footer() {
               Our Ministry
             </h3>
 
-            <div className="mt-4 h-[2px] w-8 bg-crimson" aria-hidden="true" />
+            <div className="mt-4 h-[2px] w-8 bg-red" aria-hidden="true" />
 
             <ul className="mt-4 space-y-2.5">
               {ministryLinks.map((item) => (
@@ -126,7 +126,7 @@ function Footer() {
               Get in Touch
             </h3>
 
-            <div className="mt-4 h-[2px] w-8 bg-crimson" aria-hidden="true" />
+            <div className="mt-4 h-[2px] w-8 bg-red" aria-hidden="true" />
 
             <p className="mt-4 text-sm leading-6 text-white/90">
               We welcome your questions, prayer intentions and enquiries about
@@ -186,7 +186,7 @@ function Footer() {
       </div>
 
       {/* Copyright bar */}
-      <div className="relative z-10 border-t border-white/15 bg-marian">
+      <div className="relative z-10 border-t border-white/15 bg-black">
         <div className="container-main flex flex-col items-center justify-between gap-3 py-5 text-center sm:flex-row sm:text-left">
           <p className="text-xs text-white/90">
             © {currentYear} Holy Family Novena Prayer Group. All rights reserved.

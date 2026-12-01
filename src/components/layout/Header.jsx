@@ -51,8 +51,8 @@ function Header() {
   const closeMobileMenu = () => setMobileMenuOpen(false)
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-marian shadow-lg shadow-marian/20">
-      <div className="h-[2px] w-full bg-crimson" />
+    <header className="sticky top-0 z-50 w-full bg-black shadow-lg shadow-black/20">
+      <div className="h-[2px] w-full bg-red" />
 
       <div className="container-main">
         <div className="flex h-[80px] items-center justify-between gap-4">
@@ -63,7 +63,7 @@ function Header() {
             className="flex shrink-0 items-center gap-3"
             aria-label="Holy Family Novena Prayer Group home"
           >
-            <span className="flex h-11 w-11 items-center justify-center border border-white/70 text-white transition-colors duration-300 hover:bg-white hover:text-marian">
+            <span className="flex h-11 w-11 items-center justify-center border border-white/70 text-white transition-colors duration-300 hover:bg-white hover:text-black">
               <Cross size={23} strokeWidth={1.4} aria-hidden="true" />
             </span>
 
@@ -101,7 +101,7 @@ function Header() {
                       <>
                         {item.label}
                         <span
-                          className={`absolute inset-x-1.5 bottom-0 h-[2px] origin-left bg-crimson transition-transform duration-300 ${
+                          className={`absolute inset-x-1.5 bottom-0 h-[2px] origin-left bg-red transition-transform duration-300 ${
                             isActive
                               ? 'scale-x-100'
                               : 'scale-x-0 group-hover:scale-x-100'
@@ -119,7 +119,7 @@ function Header() {
           {/* Desktop call to action */}
           <Link
             to="/contact"
-            className="hidden min-h-[42px] shrink-0 items-center justify-center gap-2 bg-crimson px-4 text-[10px] font-bold uppercase tracking-[0.08em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-marian xl:px-5 lg:inline-flex"
+            className="hidden min-h-[42px] shrink-0 items-center justify-center gap-2 bg-deep-red px-4 text-[10px] font-bold uppercase tracking-[0.08em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-black xl:px-5 lg:inline-flex"
           >
             Join Our Community
             <ArrowUpRight size={15} aria-hidden="true" />
@@ -150,7 +150,7 @@ function Header() {
       {/* Mobile navigation */}
       <div
         id="mobile-navigation"
-        className={`overflow-y-auto border-t bg-marian transition-[max-height,opacity] duration-300 ease-in-out lg:hidden ${
+        className={`overflow-y-auto border-t bg-black transition-[max-height,opacity] duration-300 ease-in-out lg:hidden ${
           mobileMenuOpen
             ? 'max-h-[calc(100svh-82px)] border-white/10 opacity-100'
             : 'max-h-0 border-transparent opacity-0'
@@ -181,7 +181,7 @@ function Header() {
                   {item.label}
                   {isActive && (
                     <span
-                      className="h-1.5 w-1.5 rounded-full bg-crimson"
+                      className="h-1.5 w-1.5 rounded-full bg-red"
                       aria-hidden="true"
                     />
                   )}
@@ -223,7 +223,7 @@ function Header() {
             to="/contact"
             onClick={closeMobileMenu}
             tabIndex={mobileMenuOpen ? 0 : -1}
-            className="mt-2 flex min-h-[48px] items-center justify-center gap-2 bg-crimson px-5 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-white hover:text-marian"
+            className="mt-2 flex min-h-[48px] items-center justify-center gap-2 bg-deep-red px-5 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-white hover:text-black"
           >
             Join Our Community
             <ArrowUpRight size={16} aria-hidden="true" />

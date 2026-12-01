@@ -49,7 +49,7 @@ export default function Programs() {
         title="Our Programs"
         subtitle="Opportunities to pray, learn, serve and grow together."
         breadcrumb="Programs"
-        tone="ivory"
+        tone="paper"
         actions={
           <ButtonLink to="/contact">
             Ask About a Program
@@ -59,12 +59,12 @@ export default function Programs() {
         media={
           <ImagePlaceholder
             label="Our Ministry Programs"
-            className="h-[clamp(250px,44vh,370px)] rounded-t-[46%] border border-marian/25"
+            className="h-[clamp(250px,44vh,370px)] rounded-t-[46%] border border-black/25"
           />
         }
       />
 
-      <section className="section-padding bg-ivory">
+      <section className="section-padding bg-paper">
         <div className="container-main grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-14">
           {/* Intro and schedule note */}
           <div className="lg:sticky lg:top-28 lg:h-fit">
@@ -74,25 +74,25 @@ export default function Programs() {
               description="Our programs bring individuals and families together to deepen their faith and strengthen their commitment to Christian living."
             />
 
-            <p className="mt-4 text-sm leading-8 text-marian">
+            <p className="mt-4 text-sm leading-8 text-black">
               From family prayer gatherings to retreats and charitable
               activities, each program supports our mission of bringing the
               Church back to the family.
             </p>
 
-            <div className="mt-6 border border-marian/10 bg-pale-blue/50 p-5">
+            <div className="mt-6 border border-black/10 bg-mist/50 p-5">
               <div className="flex items-start gap-3">
                 <CalendarDays
                   size={19}
-                  className="mt-0.5 shrink-0 text-crimson"
+                  className="mt-0.5 shrink-0 text-red"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="font-heading text-xl text-marian">
+                  <p className="font-heading text-xl text-black">
                     Dates and participation
                   </p>
-                  <p className="mt-1.5 text-xs leading-6 text-marian">
+                  <p className="mt-1.5 text-xs leading-6 text-black">
                     Specific dates, venues and participation details will be
                     published when confirmed by the ministry.
                   </p>
@@ -108,7 +108,7 @@ export default function Programs() {
           </div>
 
           {/* Program list */}
-          <div className="border-t border-marian/15">
+          <div className="border-t border-black/15">
             {programs.map((program, index) => {
               const Icon = program.icon
               const number = String(index + 1).padStart(2, '0')
@@ -116,23 +116,23 @@ export default function Programs() {
               return (
                 <article
                   key={program.title}
-                  className="group border-b border-marian/15 py-6 transition-colors duration-300 hover:bg-white sm:px-4"
+                  className="group border-b border-black/15 py-6 transition-colors duration-300 hover:bg-white sm:px-4"
                 >
                   <div className="flex items-start gap-4 sm:gap-6">
-                    <span className="hidden w-10 shrink-0 pt-1 font-heading text-2xl text-crimson/45 sm:block">
+                    <span className="hidden w-10 shrink-0 pt-1 font-heading text-2xl text-red/45 sm:block">
                       {number}
                     </span>
 
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-marian/15 text-crimson transition-colors duration-300 group-hover:border-crimson group-hover:bg-crimson group-hover:text-white">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-black/15 text-red transition-colors duration-300 group-hover:border-red group-hover:bg-red group-hover:text-white">
                       <Icon size={21} strokeWidth={1.5} aria-hidden="true" />
                     </div>
 
                     <div className="min-w-0">
-                      <h2 className="font-heading text-[1.65rem] leading-tight text-marian sm:text-3xl">
+                      <h2 className="font-heading text-[1.65rem] leading-tight text-black sm:text-3xl">
                         {program.title}
                       </h2>
 
-                      <p className="mt-2 max-w-2xl text-sm leading-7 text-marian">
+                      <p className="mt-2 max-w-2xl text-sm leading-7 text-black">
                         {program.text}
                       </p>
                     </div>

@@ -81,7 +81,7 @@ export default function Contact() {
         title="Contact Us"
         subtitle="Connect with the Holy Family Novena Prayer Group."
         breadcrumb="Contact"
-        tone="ivory"
+        tone="paper"
         actions={
           <ButtonLink to="/about" variant="outline">
             About Our Ministry
@@ -90,7 +90,7 @@ export default function Contact() {
         }
       />
 
-      <section className="section-padding bg-ivory">
+      <section className="section-padding bg-paper">
         <div className="container-main grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-14">
           <div>
             <SectionHeading
@@ -99,7 +99,7 @@ export default function Contact() {
               description="Whether you want to learn about the ministry, participate in a program or make an enquiry, we welcome you to get in touch."
             />
 
-            <p className="mt-4 text-sm leading-8 text-marian">
+            <p className="mt-4 text-sm leading-8 text-black">
               You are welcome to contact the ministry with questions about
               prayer gatherings, novenas, consecration and community
               participation.
@@ -112,18 +112,18 @@ export default function Contact() {
                 return (
                   <div
                     key={channel.title}
-                    className="flex items-start gap-4 border border-marian/10 bg-white p-5"
+                    className="flex items-start gap-4 border border-black/10 bg-white p-5"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-ivory text-crimson">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-mist text-red">
                       <Icon size={19} strokeWidth={1.5} aria-hidden="true" />
                     </div>
 
                     <div>
-                      <h2 className="text-[10px] font-bold uppercase tracking-[0.16em] text-marian">
+                      <h2 className="text-[10px] font-bold uppercase tracking-[0.16em] text-black">
                         {channel.title}
                       </h2>
 
-                      <p className="mt-1 text-sm leading-6 text-marian">
+                      <p className="mt-1 text-sm leading-6 text-black">
                         {channel.detail}
                       </p>
                     </div>
@@ -132,8 +132,8 @@ export default function Contact() {
               })}
             </div>
 
-            <div className="mt-5 border border-marian/30 bg-pale-blue/40 px-4 py-3">
-              <p className="text-xs leading-6 text-marian">
+            <div className="mt-5 border border-black/30 bg-mist/40 px-4 py-3">
+              <p className="text-xs leading-6 text-black">
                 Official contact information is awaiting organizational
                 confirmation. This page intentionally does not display
                 unverified phone numbers, email addresses or a physical
@@ -142,15 +142,15 @@ export default function Contact() {
             </div>
 
             <div className="mt-6">
-              <Ornament tone="crimson" />
+              <Ornament tone="red" />
             </div>
           </div>
 
           <div>
-            <div className="border border-marian/10 bg-white p-6 sm:p-7">
+            <div className="border border-black/10 bg-white p-6 sm:p-7">
               <span className="eyebrow">How we can help</span>
 
-              <div className="mt-5 divide-y divide-marian/10">
+              <div className="mt-5 divide-y divide-black/10">
                 {helpTopics.map((topic) => {
                   const Icon = topic.icon
 
@@ -159,16 +159,16 @@ export default function Contact() {
                       key={topic.title}
                       className="flex items-start gap-4 py-4 first:pt-0 last:pb-0"
                     >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-marian/10 text-crimson">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-black/10 text-red">
                         <Icon size={19} strokeWidth={1.5} aria-hidden="true" />
                       </div>
 
                       <div>
-                        <h2 className="font-heading text-xl leading-tight text-marian">
+                        <h2 className="font-heading text-xl leading-tight text-black">
                           {topic.title}
                         </h2>
 
-                        <p className="mt-1 text-sm leading-6 text-marian">
+                        <p className="mt-1 text-sm leading-6 text-black">
                           {topic.text}
                         </p>
                       </div>
@@ -178,7 +178,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="mt-5 border border-marian/10 bg-marian p-6 text-white">
+            <div className="mt-5 border border-black/10 bg-black p-6 text-white">
               <div className="flex items-start gap-3">
                 <Mail
                   size={20}
@@ -201,12 +201,12 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="mt-5 border border-marian/10 bg-pale-blue/50 p-6">
-              <h2 className="font-heading text-2xl text-marian">
+            <div className="mt-5 border border-black/10 bg-mist/50 p-6">
+              <h2 className="font-heading text-2xl text-black">
                 Supporting the Mission
               </h2>
 
-              <p className="mt-2 text-sm leading-7 text-marian">
+              <p className="mt-2 text-sm leading-7 text-black">
                 Donation details are also awaiting confirmation. The website
                 does not process payments.
               </p>
@@ -220,7 +220,7 @@ export default function Contact() {
       </section>
 
       {/* FAQ */}
-      <section className="section-padding-sm bg-pale-blue/45">
+      <section className="section-padding-sm bg-mist/45">
         <div className="container-narrow">
           <SectionHeading
             eyebrow="Questions"
@@ -229,20 +229,20 @@ export default function Contact() {
             align="center"
           />
 
-          <div className="mt-7 divide-y divide-marian/10 border border-marian/10 bg-white">
+          <div className="mt-7 divide-y divide-black/10 border border-black/10 bg-white">
             {faqs.map((faq) => (
               <details key={faq.question} className="group px-5 py-4 sm:px-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-heading text-xl leading-snug text-marian [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-heading text-xl leading-snug text-black [&::-webkit-details-marker]:hidden">
                   {faq.question}
 
                   <ChevronDown
                     size={19}
-                    className="shrink-0 text-crimson transition-transform duration-300 group-open:rotate-180"
+                    className="shrink-0 text-red transition-transform duration-300 group-open:rotate-180"
                     aria-hidden="true"
                   />
                 </summary>
 
-                <p className="mt-3 text-sm leading-7 text-marian">
+                <p className="mt-3 text-sm leading-7 text-black">
                   {faq.answer}
                 </p>
               </details>
@@ -252,12 +252,12 @@ export default function Contact() {
           <div className="mt-6 flex items-center justify-center gap-3 text-center">
             <CircleHelp
               size={18}
-              className="shrink-0 text-crimson"
+              className="shrink-0 text-red"
               strokeWidth={1.4}
               aria-hidden="true"
             />
 
-            <p className="text-xs leading-6 text-marian">
+            <p className="text-xs leading-6 text-black">
               For matters not covered here, please contact the ministry directly
               using its official details once published.
             </p>

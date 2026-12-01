@@ -14,7 +14,7 @@ export default function Founder() {
         title="Our Founder"
         subtitle="The priest behind the vision of the Holy Family Novena Prayer Group."
         breadcrumb="Our Founder"
-        tone="marian"
+        tone="black"
         actions={
           <ButtonLink to="/ministry" variant="light">
             Our Ministry
@@ -25,10 +25,10 @@ export default function Founder() {
           <div>
             <ImagePlaceholder
               label="Father Christopher Onyenobi portrait"
-              className="h-[clamp(280px,48vh,420px)] rounded-t-[44%] border border-marian/25"
+              className="h-[clamp(280px,48vh,420px)] rounded-t-[44%] border border-black/25"
             />
 
-            <p className="mt-3 text-center text-[9px] font-semibold uppercase tracking-[0.18em] text-marian">
+            <p className="mt-3 text-center text-[9px] font-semibold uppercase tracking-[0.18em] text-white/90">
               Approved portrait to be provided
             </p>
           </div>
@@ -36,42 +36,42 @@ export default function Founder() {
       />
 
       {/* Profile and welcome */}
-      <section className="section-padding bg-ivory">
+      <section className="section-padding bg-paper">
         <div className="container-main grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14">
-          <aside className="h-fit border border-marian/10 bg-white p-6">
+          <aside className="h-fit border border-black/10 bg-white p-6">
             <p className="eyebrow">At a glance</p>
 
-            <h2 className="mt-3 font-heading text-3xl text-marian">
+            <h2 className="mt-3 font-heading text-3xl text-black">
               Father Christopher Onyenobi
             </h2>
 
-            <div className="mt-4 h-[2px] w-12 bg-crimson" aria-hidden="true" />
+            <div className="mt-4 h-[2px] w-12 bg-red" aria-hidden="true" />
 
             <dl className="mt-5 space-y-4 text-sm">
               <div>
-                <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-marian">
+                <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-black">
                   Role
                 </dt>
-                <dd className="mt-1 leading-6 text-marian">
+                <dd className="mt-1 leading-6 text-black">
                   Associated with the founding and spiritual leadership of the
                   prayer group.
                 </dd>
               </div>
 
               <div>
-                <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-marian">
+                <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-black">
                   Biography
                 </dt>
-                <dd className="mt-1 leading-6 text-marian">
+                <dd className="mt-1 leading-6 text-black">
                   Awaiting approval and organizational confirmation.
                 </dd>
               </div>
 
               <div>
-                <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-marian">
+                <dt className="text-[9px] font-semibold uppercase tracking-[0.16em] text-black">
                   Portrait
                 </dt>
-                <dd className="mt-1 leading-6 text-marian">
+                <dd className="mt-1 leading-6 text-black">
                   An approved photograph will be added here.
                 </dd>
               </div>
@@ -92,31 +92,31 @@ export default function Founder() {
               title="A Message from Our Founder"
             />
 
-            <p className="mt-5 text-sm leading-8 text-marian sm:text-base">
+            <p className="mt-5 text-sm leading-8 text-black sm:text-base">
               Father Christopher Onyenobi is associated with the founding and
               spiritual leadership of the Holy Family Novena Prayer Group.
             </p>
 
-            <p className="mt-3 text-sm leading-8 text-marian">
+            <p className="mt-3 text-sm leading-8 text-black">
               The ministry grew from a desire to strengthen Christian homes
               through consecration, prayer and devotion to the Holy Family.
             </p>
 
-            <div className="mt-6 border border-dashed border-marian/40 bg-white/60 px-5 py-6">
+            <div className="mt-6 border border-dashed border-black/40 bg-white/60 px-5 py-6">
               <div className="flex items-start gap-3">
                 <Quote
                   size={20}
-                  className="mt-0.5 shrink-0 text-crimson"
+                  className="mt-0.5 shrink-0 text-red"
                   strokeWidth={1.4}
                   aria-hidden="true"
                 />
 
                 <div>
-                  <p className="font-heading text-xl italic text-marian">
+                  <p className="font-heading text-xl italic text-black">
                     The founder’s welcome message will be presented here once
                     the approved text is available.
                   </p>
-                  <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-marian">
+                  <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-black">
                     Pending organizational confirmation
                   </p>
                 </div>
@@ -124,14 +124,14 @@ export default function Founder() {
             </div>
 
             <div className="mt-7">
-              <Ornament tone="crimson" />
+              <Ornament tone="red" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Origin story */}
-      <section className="section-padding-sm bg-pale-blue/60">
+      <section className="section-padding-sm bg-mist/60">
         <div className="container-main">
           <SectionHeading
             eyebrow="The founding story"
@@ -141,32 +141,32 @@ export default function Founder() {
           />
 
           <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <article className="border border-marian/10 bg-white p-6">
-              <div className="flex h-11 w-11 items-center justify-center bg-marian text-white">
+            <article className="border border-black/10 bg-white p-6">
+              <div className="flex h-11 w-11 items-center justify-center bg-black text-white">
                 <Heart size={21} strokeWidth={1.4} aria-hidden="true" />
               </div>
 
-              <h3 className="mt-4 font-heading text-2xl text-marian">
+              <h3 className="mt-4 font-heading text-2xl text-black">
                 The Inspiration
               </h3>
 
-              <p className="mt-2 text-sm leading-7 text-marian">
+              <p className="mt-2 text-sm leading-7 text-black">
                 The ministry’s origin story describes a request from a mother
                 whose house was on fire. The experience of home enthronement
                 subsequently inspired requests from other families.
               </p>
             </article>
 
-            <article className="border border-marian/10 bg-white p-6">
-              <div className="flex h-11 w-11 items-center justify-center bg-marian text-white">
+            <article className="border border-black/10 bg-white p-6">
+              <div className="flex h-11 w-11 items-center justify-center bg-black text-white">
                 <Users size={21} strokeWidth={1.4} aria-hidden="true" />
               </div>
 
-              <h3 className="mt-4 font-heading text-2xl text-marian">
+              <h3 className="mt-4 font-heading text-2xl text-black">
                 A Ministry for Families
               </h3>
 
-              <p className="mt-2 text-sm leading-7 text-marian">
+              <p className="mt-2 text-sm leading-7 text-black">
                 The ministry places the family at the heart of Christian life,
                 encouraging households to build their daily lives around prayer
                 and faith.
@@ -177,11 +177,11 @@ export default function Founder() {
           <div className="mt-8 text-center">
             <Cross
               size={22}
-              className="mx-auto text-crimson"
+              className="mx-auto text-red"
               strokeWidth={1.4}
               aria-hidden="true"
             />
-            <p className="mt-2 font-heading text-xl italic text-marian">
+            <p className="mt-2 font-heading text-xl italic text-black">
               Jesus, Mary and Joseph, pray for us.
             </p>
           </div>

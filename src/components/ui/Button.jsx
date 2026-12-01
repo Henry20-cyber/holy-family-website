@@ -4,7 +4,7 @@ const variantClasses = {
   primary: 'btn-primary',
   outline: 'btn-outline',
   light: 'btn-light',
-  marian: 'btn-marian',
+  black: 'btn-black',
 }
 
 /**

@@ -35,7 +35,7 @@ export default function Novenas() {
         title="Novenas"
         subtitle="Nine days, weeks or months of prayer and devotion."
         breadcrumb="Novenas"
-        tone="marian"
+        tone="black"
         actions={
           <ButtonLink to="/contact" variant="light">
             Enquire About Novenas
@@ -45,13 +45,13 @@ export default function Novenas() {
         media={
           <ImagePlaceholder
             label="Holy Family Novena"
-            className="h-[clamp(260px,46vh,390px)] rounded-t-[46%] border border-marian/25"
+            className="h-[clamp(260px,46vh,390px)] rounded-t-[46%] border border-black/25"
           />
         }
       />
 
       {/* The tradition */}
-      <section className="section-padding bg-ivory">
+      <section className="section-padding bg-paper">
         <div className="container-main grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
           <div>
             <SectionHeading
@@ -60,27 +60,27 @@ export default function Novenas() {
               description="A novena is a traditional Catholic devotion involving nine consecutive days or another designated period of prayer for a particular intention."
             />
 
-            <p className="mt-4 text-sm leading-8 text-marian">
+            <p className="mt-4 text-sm leading-8 text-black">
               The Holy Family Novena Prayer Group encourages devotion through
               novena prayer and spiritual commitment. Novenas may be arranged in
               different formats according to the ministry’s guidance.
             </p>
 
             <div className="mt-6">
-              <Ornament tone="crimson" />
+              <Ornament tone="red" />
             </div>
           </div>
 
-          <div className="border border-marian/10 bg-pale-blue/55 p-6 text-center sm:p-8">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-marian/30 text-crimson">
+          <div className="border border-black/10 bg-mist/55 p-6 text-center sm:p-8">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-black/30 text-red">
               <Cross size={26} strokeWidth={1.3} aria-hidden="true" />
             </div>
 
-            <p className="mt-5 font-heading text-[clamp(1.7rem,3vw,2.2rem)] italic leading-snug text-marian">
+            <p className="mt-5 font-heading text-[clamp(1.7rem,3vw,2.2rem)] italic leading-snug text-black">
               “Nine days of prayer, offered with faith and trust.”
             </p>
 
-            <p className="mt-3 text-[9px] font-semibold uppercase tracking-[0.18em] text-marian">
+            <p className="mt-3 text-[9px] font-semibold uppercase tracking-[0.18em] text-black">
               A traditional Catholic devotion
             </p>
           </div>
@@ -104,26 +104,26 @@ export default function Novenas() {
               return (
                 <article
                   key={item.title}
-                  className="group border border-marian/10 border-t-[3px] border-t-crimson bg-ivory p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-sacred"
+                  className="group border border-black/10 border-t-[3px] border-t-red bg-paper p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-sacred"
                 >
                   <div className="flex items-center justify-between">
                     <Icon
                       size={24}
-                      className="text-crimson"
+                      className="text-red"
                       strokeWidth={1.4}
                       aria-hidden="true"
                     />
 
-                    <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-marian">
+                    <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-black">
                       {item.duration}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 font-heading text-[1.8rem] leading-tight text-marian">
+                  <h3 className="mt-5 font-heading text-[1.8rem] leading-tight text-black">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2.5 text-sm leading-7 text-marian">
+                  <p className="mt-2.5 text-sm leading-7 text-black">
                     {item.text}
                   </p>
                 </article>
@@ -131,8 +131,8 @@ export default function Novenas() {
             })}
           </div>
 
-          <div className="mt-8 border border-marian/10 bg-pale-blue/40 px-5 py-5 text-center">
-            <p className="text-sm leading-7 text-marian">
+          <div className="mt-8 border border-black/10 bg-mist/40 px-5 py-5 text-center">
+            <p className="text-sm leading-7 text-black">
               For current arrangements and guidance, please contact the
               ministry. Novena schedules and participation details are confirmed
               by the ministry.
@@ -147,7 +147,7 @@ export default function Novenas() {
         text="Contact the ministry to enquire about novena arrangements and participation."
         primary={{ to: '/contact', label: 'Contact the Ministry' }}
         secondary={{ to: '/letters-to-god', label: 'Letters to God' }}
-        variant="marian"
+        variant="black"
       />
     </>
   )
